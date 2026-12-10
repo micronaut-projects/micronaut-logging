@@ -2,6 +2,10 @@ import io.micronaut.build.MicronautBuildSettingsExtension
 
 pluginManagement {
     repositories {
+        maven {
+            name = providers.gradleProperty("mavenCentralMirrorName").get()
+            url = uri(providers.gradleProperty("mavenCentralMirrorUrl").get())
+        }
         gradlePluginPortal()
         mavenCentral()
     }
@@ -20,4 +24,14 @@ include("test-suite")
 
 configure<MicronautBuildSettingsExtension> {
     useStandardizedProjectNames.set(true)
+}
+
+dependencyResolutionManagement {
+    repositories {
+        maven {
+            name = providers.gradleProperty("mavenCentralMirrorName").get()
+            url = uri(providers.gradleProperty("mavenCentralMirrorUrl").get())
+        }
+        mavenCentral()
+    }
 }
